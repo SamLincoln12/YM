@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0a0b"><title>YAPONAMAMA</title>
+<meta name="theme-color" content="#07080b"><title>YAPONAMAMA</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>html,body{margin:0;height:100%;background:#0d0a0b;color:#f4ecdc;font-family:Manrope,-apple-system,sans-serif}
-.l{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(120% 60% at 0% 0%,rgba(140,28,30,.38),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(201,160,90,.16),transparent 60%),#0d0a0b}
-.m{font:600 34px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;background:linear-gradient(100deg,#a67c36 20%,#f6e6b8 40%,#d8b46c 60%,#a67c36 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 2.2s linear infinite}
-.b{width:120px;height:1px;background:linear-gradient(90deg,transparent,#d9b56f,transparent);opacity:.7}
-.e{max-width:300px;color:#a69c8c;font-size:15px;line-height:1.45}
-@keyframes s{to{background-position:-300% 0}}</style></head>
-<body><div class="l"><div class="m">YAPONAMAMA</div><div class="b"></div><div class="e" id="er"></div></div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#07080b;color:#eef1f6;font-family:Onest,-apple-system,sans-serif}
+.l{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;background:radial-gradient(85% 50% at 10% -8%,rgba(92,116,255,.26),transparent 62%),radial-gradient(70% 45% at 112% 6%,rgba(176,98,255,.17),transparent 60%),linear-gradient(180deg,#0b0d14,#07080b 58%)}
+.m{position:relative;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 32px/1 'Tenor Sans',Georgia,serif;letter-spacing:.06em;color:#eef1f6;background:radial-gradient(circle at 32% 28%,rgba(157,178,255,.25),rgba(255,255,255,.02) 70%)}.m:before{content:'';position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(rgba(255,255,255,.9),rgba(157,178,255,.2),rgba(176,98,255,.6),rgba(255,255,255,.1),rgba(255,255,255,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:s 2.4s linear infinite}
+.b{width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#dfe4ec,transparent);opacity:.6}
+.e{max-width:300px;color:#9aa3b2;font-size:15px;line-height:1.5}
+@keyframes s{to{transform:rotate(360deg)}}</style></head>
+<body><div class="l"><div class="m">YM</div><div class="e" id="er"></div></div>
 <script>
 (function(){
   var q=new URLSearchParams(location.search),api=q.get('api')||'',TG=window.Telegram&&Telegram.WebApp;
-  try{TG.ready();TG.expand();TG.setHeaderColor('#0d0a0b');TG.setBackgroundColor('#0d0a0b');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}
+  try{TG.ready();TG.expand();TG.setHeaderColor('#07080b');TG.setBackgroundColor('#07080b');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}catch(e){}
   function fail(t){document.getElementById('er').textContent=t}
   if(!/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[\w-]+\/exec$/.test(api)){fail('Откройте приложение кнопкой «📱 Приложение» в чате с ботом.');return}
   var B=window.BOOT={mode:'web',api:api,u:q.get('u')||'',t:q.get('t')||''};
