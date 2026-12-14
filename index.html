@@ -96,7 +96,7 @@ html[data-th=light] .lg .cv{background:rgba(244,245,250,.86)}.m.ny .lg{filter:dr
     else if(x.v){LS('ym_bv',null);try{localStorage.setItem('ym_bc',css);localStorage.setItem('ym_bj',js);localStorage.setItem('ym_bv',x.v)}catch(e){LS('ym_bc',null);LS('ym_bj',null);LS('ym_bv',null)}}
     B.first=x.first;LS('ym_fxg',x.first&&x.first.fx?'1':'0');var run=function(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
     var j=document.createElement('script');j.textContent=js;document.body.appendChild(j)};
-    Xf=function(){DG.S.p=1;DG.S.idle=1;go(5);var mm=document.querySelector('.m'),hf5=document.querySelector('.m .hf');if(hf5)hf5.style.transitionDuration='.35s';var seen=LS('ym_seen');LS('ym_seen','1');setTimeout(function(){if(mm&&!seen){mm.classList.add('win');arm(mm,run)}else run()},seen?120:380)};
+    Xf=function(){DG.S.p=1;DG.S.idle=1;go(5);var mm=document.querySelector('.m'),hf5=document.querySelector('.m .hf');if(hf5)hf5.style.transitionDuration='.35s';var seen=LS('ym_seen');LS('ym_seen','1');setTimeout(function(){if(!mm)run();else{mm.classList.add('win');if(seen){DG.S.idle=0;try{TG.HapticFeedback.impactOccurred('medium')}catch(e){}setTimeout(run,500)}else arm(mm,run)}},380)};
   }).catch(function(){fail('Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз.')})}
   boot(LS('ym_bc')&&LS('ym_bj')?LS('ym_bv')||'':'');
 })();
