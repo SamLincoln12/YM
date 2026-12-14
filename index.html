@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1118"><title>YAPONAMAMA</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>html,body{margin:0;height:100%;background:#0a1118;color:#eef0f5;font-family:"Golos Text",Onest,-apple-system,sans-serif}
 .l{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;overflow:hidden;background:#0a1118}
 .m{position:relative;width:132px;height:132px;border-radius:50%}.m svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
@@ -87,11 +87,17 @@ html[data-th=light] .lg .cv{background:rgba(244,245,250,.86)}.m.ny .lg{filter:dr
     mm.classList.add('rdy');mm.addEventListener('click',fire);tm=setTimeout(fire,8000)}
   var B=window.BOOT={mode:'web',api:api,u:q.get('u')||'',t:q.get('t')||''};
   var a={a:q.get('a')||'app',w:q.get('w')||'',p:q.get('p')||'',b:q.get('b')||'',m:q.get('m')||''};
-  fetch(api,{method:'POST',body:JSON.stringify({api:1,m:'boot',a:a,u:B.u,t:B.t})}).then(function(r){return r.json()}).then(function(x){
-    if(!x||!x.js){fail((x&&x.err)||'Не получилось открыть. Попробуйте ещё раз.');return}
-    B.first=x.first;try{localStorage.setItem('ym_fxg',x.first&&x.first.fx?'1':'0')}catch(e){}var run=function(){var s=document.createElement('style');s.textContent=x.css;document.head.appendChild(s);
-    var j=document.createElement('script');j.textContent=x.js;document.body.appendChild(j)};
+  var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
+  function boot(v){
+  fetch(api,{method:'POST',body:JSON.stringify({api:1,m:'boot',a:a,u:B.u,t:B.t,v:v||''})}).then(function(r){return r.json()}).then(function(x){
+    if(!x||(!x.js&&!x.same)){fail((x&&x.err)||'Не получилось открыть. Попробуйте ещё раз.');return}
+    var css=x.css,js=x.js;
+    if(x.same){css=LS('ym_bc');js=LS('ym_bj');if(!css||!js||LS('ym_bv')!==x.v){LS('ym_bv',null);boot('');return}}
+    else if(x.v){LS('ym_bv',null);try{localStorage.setItem('ym_bc',css);localStorage.setItem('ym_bj',js);localStorage.setItem('ym_bv',x.v)}catch(e){LS('ym_bc',null);LS('ym_bj',null);LS('ym_bv',null)}}
+    B.first=x.first;LS('ym_fxg',x.first&&x.first.fx?'1':'0');var run=function(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+    var j=document.createElement('script');j.textContent=js;document.body.appendChild(j)};
     Xf=function(){DG.S.p=1;DG.S.idle=1;go(5);var mm=document.querySelector('.m'),hf5=document.querySelector('.m .hf');if(hf5)hf5.style.transitionDuration='.35s';setTimeout(function(){if(mm){mm.classList.add('win');arm(mm,run)}else run()},380)};
-  }).catch(function(){fail('Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз.')});
+  }).catch(function(){fail('Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз.')})}
+  boot(LS('ym_bc')&&LS('ym_bj')?LS('ym_bv')||'':'');
 })();
 </script></body></html>
