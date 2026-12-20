@@ -89,16 +89,21 @@ html[data-th=light] .lg .cv{background:rgba(244,245,250,.86)}.m.ny .lg{filter:dr
   var B=window.BOOT={mode:'web',api:api,u:q.get('u')||'',t:q.get('t')||''};
   var a={a:q.get('a')||'app',w:q.get('w')||'',p:q.get('p')||'',b:q.get('b')||'',m:q.get('m')||''};
   var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
-  function boot(v){
+  function launch(css,js,first){B.first=first;LS('ym_fxg',first&&first.fx?'1':'0');var run=function(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
+    var j=document.createElement('script');j.textContent=js;document.body.appendChild(j)};
+    Xf=function(){DG.S.p=1;DG.S.idle=1;go(5);var mm=document.querySelector('.m'),hf5=document.querySelector('.m .hf');if(hf5)hf5.style.transitionDuration='.35s';var seen=LS('ym_seen');LS('ym_seen','1');setTimeout(function(){if(!mm)run();else{mm.classList.add('win');if(seen){DG.S.idle=0;try{TG.HapticFeedback.impactOccurred('medium')}catch(e){}setTimeout(run,500)}else arm(mm,run)}},380)};}
+  /* нет связи: запускаем сохранённую копию приложения и последних данных */
+  function offStart(){var css=LS('ym_bc'),js=LS('ym_bj'),f=LS('ym_bf'),F=null;if(!css||!js||!f)return false;try{F=JSON.parse(f)}catch(e){return false}if(!F||!F.ok||F.reg||F.pend)return false;B.off=1;B.offAt=+LS('ym_bft')||0;launch(css,js,F);return true}
+  function boot(v){var done=0,tmo=setTimeout(function(){if(done)return;done=1;if(!offStart())done=0},9000);
   fetch(api,{method:'POST',body:JSON.stringify({api:1,m:'boot',a:a,u:B.u,t:B.t,v:v||''})}).then(function(r){return r.json()}).then(function(x){
+    if(done)return;done=1;clearTimeout(tmo);
     if(!x||(!x.js&&!x.same)){fail((x&&x.err)||'Не получилось открыть. Попробуйте ещё раз.');return}
     var css=x.css,js=x.js;
     if(x.same){css=LS('ym_bc');js=LS('ym_bj');if(!css||!js||LS('ym_bv')!==x.v){LS('ym_bv',null);boot('');return}}
     else if(x.v){LS('ym_bv',null);try{localStorage.setItem('ym_bc',css);localStorage.setItem('ym_bj',js);localStorage.setItem('ym_bv',x.v)}catch(e){LS('ym_bc',null);LS('ym_bj',null);LS('ym_bv',null)}}
-    B.first=x.first;LS('ym_fxg',x.first&&x.first.fx?'1':'0');var run=function(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
-    var j=document.createElement('script');j.textContent=js;document.body.appendChild(j)};
-    Xf=function(){DG.S.p=1;DG.S.idle=1;go(5);var mm=document.querySelector('.m'),hf5=document.querySelector('.m .hf');if(hf5)hf5.style.transitionDuration='.35s';var seen=LS('ym_seen');LS('ym_seen','1');setTimeout(function(){if(!mm)run();else{mm.classList.add('win');if(seen){DG.S.idle=0;try{TG.HapticFeedback.impactOccurred('medium')}catch(e){}setTimeout(run,500)}else arm(mm,run)}},380)};
-  }).catch(function(){fail('Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз.')})}
+    try{var F=x.first;if(F&&F.ok&&!F.reg&&!F.pend){localStorage.setItem('ym_bf',JSON.stringify(F));localStorage.setItem('ym_bft',String(Date.now()))}else{LS('ym_bf',null)}}catch(e){LS('ym_bf',null)}
+    launch(css,js,x.first);
+  }).catch(function(){if(done)return;clearTimeout(tmo);done=1;if(!offStart())fail('Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз.')})}
   boot(LS('ym_bc')&&LS('ym_bj')?LS('ym_bv')||'':'');
 })();
 </script></body></html>
